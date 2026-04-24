@@ -1,0 +1,19 @@
+{
+  "name": "sms-ai-assistant",
+  "version": "1.0.0",
+  "description": "SMS-based AI assistant powered by Claude — works over basic SMS with no app or internet required on the user side",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.36.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "twilio": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

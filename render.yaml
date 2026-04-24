@@ -1,0 +1,31 @@
+# render.yaml — Deploy to Render.com (free tier)
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: sms-ai-assistant
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: VALIDATE_TWILIO
+        value: "true"
+      - key: PORT
+        value: "10000"
+      # Set these manually in Render dashboard (do NOT put real values here):
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_PHONE_NUMBER
+        sync: false
+      - key: PUBLIC_URL
+        sync: false
+      - key: ADMIN_KEY
+        sync: false
